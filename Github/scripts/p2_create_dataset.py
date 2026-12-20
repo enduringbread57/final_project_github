@@ -89,7 +89,7 @@ def build_dataset():
     for class_dir in class_dirs:
         label = labels[class_dir.name]
         # paths = sorted(class_dir.glob("*.npy"))
-        paths = sorted(class_dir.glob("*.npz"))
+        paths = sorted(class_dir.glob("*.npz"), key=lambda p: p.name.lower())
 
         train_paths, val_paths = split_video_paths(paths, rng)
 
